@@ -1,0 +1,64 @@
+{
+  "name": "file-batch-converter",
+  "version": "0.1.0",
+  "description": "Desktop batch image converter with drag-and-drop UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis && node scripts/archive-release.js",
+    "dist:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.1",
+    "electron-updater": "^6.8.4",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "electron": "^36.3.2",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.userk.file-batch-converter",
+    "productName": "MaeHwa File Converter",
+    "artifactName": "MaeHwa-File-Converter-Setup-${version}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/maehwaS.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "shortcutName": "MaeHwa File Converter",
+      "installerIcon": "build/maehwaS.ico",
+      "uninstallerIcon": "build/maehwaS.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "PhilipJason",
+        "repo": "maehwa-file-converter"
+      }
+    ],
+    "electronUpdaterCompatibility": ">=2.16"
+  }
+}
